@@ -1,0 +1,22 @@
+{
+  "name": "智慧园区 AIoT 黄金验证集（脱敏演示）",
+  "version": "1.0.0-demo",
+  "threshold_ratio": 0.2,
+  "expected_modules": {
+    "energy-assistant": "能碳智能助手",
+    "device-trace": "设备异常追踪",
+    "emergency-orchestration": "应急联动编排",
+    "hvac-optimization": "空调节能优化",
+    "policy-audit": "策略发布与审计",
+    "knowledge-qa": "后勤知识库问答"
+  },
+  "required_record_fields": [
+    "unitId", "unitName", "powerKwh", "deviationRatio", "pue",
+    "riskLevel", "riskStatusText", "maintenanceRecords", "rootCauseChain", "trendSummary"
+  ],
+  "required_report_fields": ["title", "overview", "findings", "actions", "source"],
+  "forbidden_terms": [
+    "敢为", "GANWEI", "国贸", "ganweicloud", "北京国贸",
+    "中国国际贸易中心", "建国门外大街", "朝阳区", "GW-AIOT", "brand-butterfly"
+  ]
+}

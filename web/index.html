@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星海园区 · 智慧园区 AIoT 运营中心（脱敏演示）</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="sc-topbar">
+      <div class="sc-topbar-brand">
+        <img class="sc-brand-mark" src="./assets/logo.svg" alt="" width="32" height="32" />
+        <div class="sc-brand-text">
+          <span class="sc-brand-cn">星海园区</span>
+          <span class="sc-brand-en">SMART CAMPUS AIOT</span>
+        </div>
+      </div>
+      <nav class="sc-primary-nav" id="primaryNav" aria-label="一级模块"></nav>
+      <div class="sc-topbar-tools">
+        <span class="sc-pill sc-pill-warn" title="演示环境">演示模式</span>
+        <button type="button" class="sc-icon-btn" title="全屏" aria-label="全屏">⛶</button>
+        <button type="button" class="sc-icon-btn" title="消息" aria-label="消息">🔔<span class="sc-badge">0</span></button>
+        <button type="button" class="sc-icon-btn" title="帮助" aria-label="帮助">?</button>
+      </div>
+    </header>
+
+    <aside class="sidebar sc-sidebar">
+      <div class="sc-sidebar-search">
+        <input type="search" id="menuSearch" class="sc-menu-search" placeholder="请输入菜单名称" autocomplete="off" />
+      </div>
+      <div id="sidebarNavMount" class="sc-sidebar-nav"></div>
+      <div class="recent-wrap sc-recent">
+        <div class="recent-title">最近访问</div>
+        <div id="recentList" class="recent-list">
+          <span class="recent-empty">暂无</span>
+        </div>
+      </div>
+      <button type="button" class="sc-sidebar-collapse" id="sidebarCollapseBtn">收起侧边栏</button>
+    </aside>
+
+    <main class="main-shell sc-main">
+      <div class="sc-breadcrumb" id="scBreadcrumb">
+        <span class="sc-crumb" data-crumb="tab">设备管理</span>
+        <span class="sc-crumb-sep">/</span>
+        <span class="sc-crumb" data-crumb="menu">设备列表</span>
+      </div>
+
+      <section class="workspace sc-workspace">
+        <!-- 主工作台：能碳智能助手 + 双栏（与 IoT 遥测/告警联动，智能体侧消费平台数据） -->
+        <div id="viewWorkbench" class="workspace-view is-active">
+          <div class="presenter-bar" id="presenterBar" hidden>
+            <span class="presenter-tag">演示锁定模式</span>
+            <span class="presenter-text" id="presenterText">准备开始演示...</span>
+            <button class="btn ghost presenter-btn" id="presenterNextBtn">下一段讲解</button>
+          </div>
+          <div class="director-panel" id="directorPanel" hidden>
+            <span class="director-title">导演视图</span>
+            <span id="directorHint">快捷键：N 下一段 / R 重置演示 / D 自动下钻 / H 隐藏此面板</span>
+          </div>
+
+          <div class="hero-bar">
+            <div class="hero-bar-text">
+              <h1 id="moduleTitle">能碳智能助手</h1>
+              <p id="moduleDesc">生成能碳报告、定位异常根因，并将结果推送至 OA / 企业微信。</p>
+            </div>
+            <div class="hero-bar-right">
+              <div class="space-filter" id="spaceFilter">
+                <span class="space-filter-label">业态过滤：</span>
+                <button class="space-chip is-active" data-space="all">全部</button>
+                <button class="space-chip" data-space="office">写字楼</button>
+                <button class="space-chip" data-space="mall">商场</button>
+                <button class="space-chip" data-space="residence">住宅</button>
+              </div>
+              <div class="status-pack">
+                <span class="chip" id="bjTimeChip">北京时间：--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel chat-panel">
+              <div class="panel-head">
+                <span>智能会话</span>
+                <span class="status-text" id="runStatus">状态：待命</span>
+              </div>
+              <div class="steps" id="stepTrack"></div>
+              <div class="messages" id="messages"></div>
+              <div class="input-row">
+                <input id="commandInput" type="text" />
+                <button class="btn primary" id="runButton">发送</button>
+                <button class="btn ghost" id="resetButton">重置</button>
+              </div>
+            </section>
+
+            <section class="panel result-panel">
+              <div class="panel-head">
+                <span>执行结果与下钻</span>
+                <span class="panel-meta" id="auditText">审计编号：--</span>
+              </div>
+
+              <div class="kpi-grid">
+                <article class="kpi-card">
+                  <div class="kpi-label" id="kpiLabel1">生成耗时</div>
+                  <div class="kpi-value" id="kpiTime">--</div>
+                </article>
+                <article class="kpi-card">
+                  <div class="kpi-label" id="kpiLabel2">异常单位</div>
+                  <div class="kpi-value" id="kpiCount">--</div>
+                </article>
+                <article class="kpi-card">
+                  <div class="kpi-label" id="kpiLabel3">推送状态</div>
+                  <div class="kpi-value" id="kpiPush">--</div>
+                </article>
+              </div>
+
+              <div class="report-summary" id="reportSummary">
+                <div class="report-head">
+                  <span class="report-title">报告摘要</span>
+                  <div class="report-actions">
+                    <button type="button" class="btn ghost report-btn" id="viewReportBtn">查看报告详情</button>
+                    <button type="button" class="btn ghost report-btn" id="exportReportBtn">导出报告预览</button>
+                  </div>
+                </div>
+                <div class="report-meta" id="reportMeta">尚未生成报告</div>
+                <ul class="report-points" id="reportPoints">
+                  <li>请先点击“发送”生成报告。</li>
+                </ul>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th id="th1">园区/单位</th>
+                      <th id="th2">Q2用电(kWh)</th>
+                      <th id="th3">碳配额偏离</th>
+                      <th id="th4">PUE</th>
+                      <th id="th5">状态</th>
+                    </tr>
+                  </thead>
+                  <tbody id="alertTableBody"></tbody>
+                </table>
+              </div>
+
+              <div class="drilldown" id="drilldownBox">
+                <div class="dr-title">下钻分析</div>
+                <div class="dr-item"><b>设备维保记录：</b><span id="drMaintain">请选择异常单位查看详情</span></div>
+                <div class="dr-item"><b>根因推理链路：</b><span id="drRoot">--</span></div>
+                <div class="dr-item"><b>能耗趋势说明：</b><span id="drTrend">--</span></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- 实时快照：仅指标 + 表格 + 下钻，无对话（对应 IoT 设备列表右侧详情区） -->
+        <div id="viewSnapshot" class="workspace-view" hidden>
+          <div class="sc-page-hero">
+            <h2 class="sc-page-title">实时快照</h2>
+            <p class="sc-page-desc">从 IoT 平台 平台汇聚的遥测与 KPI 快照，与智能体会话区解耦，便于值班员只读巡检。</p>
+          </div>
+          <div class="content-grid content-grid-single">
+            <section class="panel result-panel result-panel-wide">
+              <div class="panel-head">
+                <span>指标与明细</span>
+                <span class="panel-meta" id="snapAuditText">审计编号：--</span>
+              </div>
+              <div class="kpi-grid">
+                <article class="kpi-card">
+                  <div class="kpi-label" id="snapKpiLabel1">生成耗时</div>
+                  <div class="kpi-value" id="snapKpiTime">--</div>
+                </article>
+                <article class="kpi-card">
+                  <div class="kpi-label" id="snapKpiLabel2">异常单位</div>
+                  <div class="kpi-value" id="snapKpiCount">--</div>
+                </article>
+                <article class="kpi-card">
+                  <div class="kpi-label" id="snapKpiLabel3">推送状态</div>
+                  <div class="kpi-value" id="snapKpiPush">--</div>
+                </article>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th id="snapTh1">园区/单位</th>
+                      <th id="snapTh2">Q2用电(kWh)</th>
+                      <th id="snapTh3">碳配额偏离</th>
+                      <th id="snapTh4">PUE</th>
+                      <th id="snapTh5">状态</th>
+                    </tr>
+                  </thead>
+                  <tbody id="snapTableBody"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- 通用占位：业务配置 / 数据看板 / 系统管理 / 图形 / 应用商店 / 平台文档 等 -->
+        <div id="viewGeneric" class="workspace-view" hidden>
+          <div class="sc-page-hero">
+            <h2 class="sc-page-title" id="genericTitle">--</h2>
+            <p class="sc-page-desc" id="genericDesc">--</p>
+          </div>
+          <div class="sc-generic-body" id="genericBody"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="sc-toast" id="scToast" hidden role="status"></div>
+
+  <div class="report-modal" id="reportModal" hidden>
+    <div class="report-dialog">
+      <div class="report-dialog-head">
+        <span id="reportDialogTitle">报告详情</span>
+        <button type="button" class="btn ghost" id="closeReportBtn">关闭</button>
+      </div>
+      <div class="report-dialog-body">
+        <h4>执行概览</h4>
+        <p id="reportOverviewText">--</p>
+        <h4>关键发现</h4>
+        <ul id="reportFindingsList"></ul>
+        <h4>建议动作</h4>
+        <ul id="reportActionsList"></ul>
+        <h4>数据溯源</h4>
+        <p id="reportSourceText">--</p>
+        <div class="report-dialog-actions">
+          <button type="button" class="btn primary" id="exportFromModalBtn">导出报告预览</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pdf-modal" id="pdfModal" hidden>
+    <div class="pdf-dialog">
+      <div class="pdf-head">
+        <span>报告导出预览（模拟PDF）</span>
+        <div class="pdf-head-actions">
+          <button type="button" class="btn primary" id="printPdfBtn">打印/另存为PDF</button>
+          <button type="button" class="btn ghost" id="closePdfBtn">关闭</button>
+        </div>
+      </div>
+      <div class="pdf-body">
+        <article class="pdf-paper" id="pdfPaper"></article>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
